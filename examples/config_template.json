@@ -1,0 +1,66 @@
+{
+  "server_url": "https://mcp.swiggy.com/im",
+  "api_calls": [
+    {
+      "description": "Get all saved delivery addresses",
+      "tool": "get_addresses",
+      "arguments": {},
+      "save_as": "addresses.json"
+    },
+    {
+      "description": "Search for milk products at a specific address",
+      "tool": "search_products",
+      "arguments": {
+        "addressId": "YOUR_ADDRESS_ID_HERE",
+        "query": "milk",
+        "offset": 0
+      },
+      "save_as": "search_milk.json"
+    },
+    {
+      "description": "Get current cart contents",
+      "tool": "get_cart",
+      "arguments": {},
+      "save_as": "cart.json"
+    },
+    {
+      "description": "Get order history - last 10 orders",
+      "tool": "get_orders",
+      "arguments": {
+        "count": 10,
+        "orderType": "DASH"
+      },
+      "save_as": "orders_last_10.json"
+    },
+    {
+      "description": "Get order history - last 20 orders from specific date",
+      "tool": "get_orders",
+      "arguments": {
+        "count": 20,
+        "orderType": "DASH",
+        "fromTime": 1704067200000
+      },
+      "save_as": "orders_from_date.json"
+    },
+    {
+      "description": "Get only active/ongoing orders",
+      "tool": "get_orders",
+      "arguments": {
+        "count": 5,
+        "orderType": "DASH",
+        "activeOnly": true
+      },
+      "save_as": "active_orders.json"
+    },
+    {
+      "description": "Track a specific order (requires orderId, lat, lng)",
+      "tool": "track_order",
+      "arguments": {
+        "orderId": "YOUR_ORDER_ID_HERE",
+        "lat": 12.9716,
+        "lng": 77.5946
+      },
+      "save_as": "order_tracking.json"
+    }
+  ]
+}
